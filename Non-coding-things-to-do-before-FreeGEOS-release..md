@@ -1,0 +1,8 @@
+- Settle on a name: freeGEOS, FreeGEOS, free/GEOS, FREE/GEOS, GEOS.free, FreeGeos, Free PC/GEOS...
+- Decide wich applications should be part of the built.
+- Settle on names for the original applications: GeoWrite => NewWrite => Writer => Write? (I would prefer the last option, because even GeoWorks got bored of the "Geo" naming scheme along the way, just think about the Helper Applications...)
+- Decide about the artwork to use for the splash screen (maybe a poll? we have some suggestions on the InfoBase)
+- We need a logo, which should also be the icon for the system files.
+- Should we remove any Breadbox/GeoWorks references in the source or extend them with FreeGEOS references? The browser, for instance, has an About-Dialog with a Breadbox Logo...
+- Decide which/if cliparts and fonts should ship with the build.
+- Create a local HTML landing page for the browser.
