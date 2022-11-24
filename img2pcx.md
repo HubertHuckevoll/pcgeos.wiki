@@ -9,7 +9,7 @@ tempf="$basef"_temp.png
 outf="$basef".pcx
 
 # inform about our input
-echo -n "Input: "; identify $inf
+echo -n "Input: "; identify $inf;
 
 # the "hard" part: remove any transparency layer
 # make sure our bitmap is 8 bit, with at most 256 colors
