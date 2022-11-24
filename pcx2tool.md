@@ -1,0 +1,19 @@
+```
+#!/bin/bash
+
+# set some variables
+inf=$1
+basef=$inf
+basef="${basef%.*}"
+outf="$basef".pcx
+gohf="$basef".goh
+
+# convert any modern image to old-school pcx
+img2pcx $inf
+
+# make sure we have the correct dimensions
+convert $outf -gravity center -crop 15x15+0+0 +repage $outf
+
+# call the CVTPCX methusalem
+cvtpcx -G -2 -m0 -Stool -w15 -h15 -n$100 -o$gohf.goh $outf
+```
