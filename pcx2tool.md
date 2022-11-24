@@ -1,3 +1,4 @@
+```
 #!/bin/bash
 
 # set some variables
@@ -15,3 +16,4 @@ convert $outf -gravity center -crop 15x15+0+0 +repage $outf
 
 # call the CVTPCX methusalem
 cvtpcx -G -2 -m0 -Stool -w15 -h15 -n"$basef"00 -o"$gohf" $outf
+```
