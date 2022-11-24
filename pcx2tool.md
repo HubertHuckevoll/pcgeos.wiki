@@ -15,5 +15,5 @@ img2pcx $inf
 convert $outf -gravity center -crop 15x15+0+0 +repage $outf
 
 # call the CVTPCX methusalem
-cvtpcx -G -2 -m0 -Stool -w15 -h15 -n$100 -o$gohf.goh $outf
+cvtpcx -G -2 -m0 -Stool -w15 -h15 -n$100 -o$gohf $outf
 ```
