@@ -13,6 +13,7 @@ img2pcx $inf
 
 # make sure we have the correct dimensions
 convert $outf -gravity center -crop 15x15+0+0 +repage $outf
+echo -n "Cropped: "; identify $outf;
 
 # call the CVTPCX methusalem
 cvtpcx -G -2 -m0 -Stool -w15 -h15 -n"$basef"00 -o"$gohf" $outf
