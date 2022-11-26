@@ -6,3 +6,5 @@
 - Should we remove any Breadbox/GeoWorks references in the source or extend them with FreeGEOS references? The browser, for instance, has an About-Dialog with a Breadbox Logo...
 - Decide which/if cliparts and fonts should ship with the build.
 - Create a local HTML landing page for the browser.
+- decide which wallpapers / screen savers to include
+- create a funky FreeGEOS wallpaper
