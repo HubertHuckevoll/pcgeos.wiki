@@ -1,5 +1,5 @@
 ```
-!#/bin/bash
+#!/bin/bash
 # Build your project afresh
 yes|clean
 mkmf
