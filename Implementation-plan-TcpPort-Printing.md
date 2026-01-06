@@ -1,7 +1,7 @@
 Below is a much more detailed, non‑redundant, implementation‑grade guide for an AI agent to build a TCP/IP stream driver, connect it to the spooler, and (optionally) add UI. Everything is based on static inspection and prior analysis; no code was executed.
 TCP/IP Stream Driver + Spooler + UI: Exact Implementation Guide
 
-    Goal: A custom stream driver that sends printer data to a TCP/IP host/port, connects via PPT_CUSTOM, and optionally adds a TCP/IP options dialog in the printer UI.
+Goal: A custom stream driver that sends printer data to a TCP/IP host/port, connects via PPT_CUSTOM, and optionally adds a TCP/IP options dialog in the printer UI.
 
 0) Ground rules & constraints (must follow)
 
@@ -56,13 +56,13 @@ Files involved:
     Library/Socket/* → socket API
 
 2) Spooler integration: exactly what is already provided
-✅ Port type wiring
+-   Port type wiring
 
     PPT_CUSTOM is already defined (Include/Internal/spoolInt.def).
 
     processCustom.asm loads the custom driver geode and calls STREAM_ESC_LOAD_OPTIONS, then DR_STREAM_OPEN.
 
-✅ Configuration input
+-   Configuration input
 
     uiPrintControl.asm → PrinterGetCustomPortData
 
@@ -71,7 +71,9 @@ Files involved:
     This data is opaque to spooler: your driver interprets it.
 
 Conclusion: You don’t need to change spooler to “connect” a TCP/IP driver. Just implement the custom stream driver and point to it in the printer’s config.
+
 3) Build a new TCP/IP stream driver (core work)
+
 3.1 Create driver directory + .gp
 
 Location: Driver/Stream/TcpPort/
@@ -322,14 +324,15 @@ From best references (WebServ + DHCP):
 Follow error handling patterns from webserv.asm or dhcpMain.asm.
 8) What the AI agent must deliver (exact checklist)
 
-✅ New driver directory Driver/Stream/TcpPort/
-✅ .gp for stream driver
-✅ TcpPortStrategy implementing all required entry points
-✅ STREAM_ESC_LOAD_OPTIONS parsing config
-✅ TCP socket open/write/close using Library/Socket APIs
-✅ Proper error returns (matching stream driver conventions)
-✅ INI key support or customPortData parsing
-✅ (Optional) Printer UI dialog for TCP/IP settings
+- New driver directory Driver/Stream/TcpPort/
+- .gp for stream driver
+- TcpPortStrategy implementing all required entry points
+- STREAM_ESC_LOAD_OPTIONS parsing config
+- TCP socket open/write/close using Library/Socket APIs
+- Proper error returns (matching stream driver conventions)
+- INI key support or customPortData parsing
+- (Optional) Printer UI dialog for TCP/IP settings
+
 9) Why this works without spooler changes
 
     processCustom.asm is already designed to load custom stream drivers.
