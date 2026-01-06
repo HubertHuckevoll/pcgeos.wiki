@@ -1,3 +1,5 @@
+“RAW TCP (9100)”
+
 Below is a much more detailed, non‑redundant, implementation‑grade guide for an AI agent to build a TCP/IP stream driver, connect it to the spooler, and (optionally) add UI. Everything is based on static inspection and prior analysis; no code was executed.
 TCP/IP Stream Driver + Spooler + UI: Exact Implementation Guide
 
