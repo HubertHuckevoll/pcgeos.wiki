@@ -122,39 +122,75 @@ Create a per‑open context struct in dgroup or segment:
     optional error state
 
 Do not use large buffers; keep I/O in small chunks (≤ 8 KB).
+
 3.3 STREAM_ESC_LOAD_OPTIONS behavior
 
-This is where you parse configuration. Two options:
-Option A: customPortData (binary blob, 128 bytes)
+This is where you parse configuration. The input is the 128‑byte `customPortData` buffer (from `CPP_info`) which is treated as ASCII text. Required format:
 
-    Define layout, e.g.:
+* First token must be `tcpport` (case‑insensitive).
+* Remaining tokens are `key=value`, separated by whitespace.
+* Value forms:
 
-offset  size  field
-0       1     version
-1       1     flags
-2       2     port (word)
-4       1     hostLen
-5       n     host bytes (ASCII, not null‑terminated)
+  * Quoted string: `host="printer.example.com"`
+  * Bracketed IPv6: `host=[2001:db8::1]`
+  * Unquoted: `port=9100`
 
-    Read blob passed by spooler from CPP_info into local storage.
+Implement these steps:
 
-    Validate version and hostLen ≤ max.
+1. **Copy and terminate input**
 
-Option B: direct INI keys (more human‑readable)
+   * Copy the 128‑byte buffer into a local small buffer (<= 256 bytes) and ensure it is null‑terminated.
+   * Strip trailing garbage (stop at first `0x00`).
 
-    Use InitFileReadString / InitFileReadInteger in driver.
+2. **Tokenizer**
 
-    Keys in printer category:
+   * Implement a simple tokenizer that skips ASCII whitespace and returns the next token.
+   * A token is either:
 
-        tcpHost
+     * the first keyword (`tcpport`), or
+     * a `key=value` pair, where `value` may include whitespace **only if quoted**.
 
-        tcpPort
+3. **Parse first token**
 
-        tcpTimeout (optional)
+   * Compare case‑insensitive against `tcpport`. If mismatch, return an error (carry set / error code).
 
-    If key missing, return error to spooler.
+4. **Parse key=value pairs**
 
-    If you want UI later: INI keys are easier to bind to text fields.
+   * Split each token at the first `=` into `key` and `value`.
+   * Accept known keys: `host`, `port`, `timeout`, `keepalive`, `retries` (expandable list).
+   * For `value`:
+
+     * If it begins with `"` then consume until the matching `"` and allow embedded spaces and colons.
+     * If it begins with `[` then consume until `]` (IPv6 literal).
+     * Otherwise, read until whitespace.
+
+5. **Store results**
+
+   * Store `host` in a small fixed buffer (e.g., 128 bytes) in the per‑open context.
+   * Store `port` as a numeric word (validate 1–65535).
+   * Store optional numeric values (`timeout`, `keepalive`, `retries`) if present; otherwise use defaults.
+
+6. **Validation**
+
+   * `host` and `port` must be present; otherwise return error.
+   * If value parsing fails (missing closing `"` or `]`, or non‑numeric `port`), return error.
+
+7. **Error reporting**
+
+   * Use the same error/return conventions as existing stream drivers in `Driver/Stream/Netstr/netstrMain.asm` and `Driver/Stream/Serial/serialMain.asm` (carry set, error code in AX).
+
+8. **Document the format**
+
+   * Update `TechDocs/Markdown/Tools/tini.md` in the printer device section with a full example:
+
+     * `customPortData = tcpport host="printer.example.com" port=9100 timeout=30`
+     * `customPortData = tcpport host=[2001:db8::1] port=9100`
+
+Reference points for style and patterns:
+
+* `Driver/Stream/Netstr/netstrMain.asm` for stream driver layout and INI parsing.
+* `Library/Socket` usage patterns in `Appl/Test/WebServ/webserv.asm` and `Library/DHCP/dhcpMain.asm` (for later socket open).
+
 
 3.4 DR_STREAM_OPEN
 
